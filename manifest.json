@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Download Deck: Download Manager Panel",
+  "version": "1.0.0",
+  "description": "See active and recent downloads in a toolbar panel or sidebar: progress, speed, ETA, pause, resume, cancel, open, retry. Nothing is added to web pages.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "download-deck@strahmdigital.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
+  },
+  "permissions": ["downloads", "downloads.open", "storage"],
+  "background": { "scripts": ["lib/format.js", "background.js"] },
+  "action": {
+    "default_title": "Download Deck",
+    "default_popup": "panel.html?mode=popup",
+    "default_icon": { "48": "icons/icon48.png" }
+  },
+  "sidebar_action": {
+    "default_title": "Download Deck",
+    "default_panel": "panel.html?mode=sidebar",
+    "default_icon": { "48": "icons/icon48.png" }
+  },
+  "icons": { "48": "icons/icon48.png", "96": "icons/icon96.png" }
+}

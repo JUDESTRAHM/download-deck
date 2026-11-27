@@ -1,0 +1,18 @@
+const assert = require('assert'); const F = require('../lib/format.js');
+assert.strictEqual(F.formatBytes(0), '0 B'); assert.strictEqual(F.formatBytes(1536), '1.5 KB');
+assert.strictEqual(F.formatBytes(5 * 1024 * 1024), '5.0 MB'); assert.strictEqual(F.formatBytes(-1), '?');
+assert.strictEqual(F.formatSpeed(0), ''); assert.strictEqual(F.formatSpeed(2048), '2.0 KB/s');
+assert.strictEqual(F.formatEta(45), '45s'); assert.strictEqual(F.formatEta(125), '2m 5s'); assert.strictEqual(F.formatEta(3700), '1h 1m');
+assert.strictEqual(F.formatEta(-1), '');
+assert.strictEqual(F.baseName('/a/b/c.zip'), 'c.zip'); assert.strictEqual(F.baseName('C:\\x\\y.pdf'), 'y.pdf');
+assert.strictEqual(F.typeOf('a.PNG'), 'images'); assert.strictEqual(F.typeOf('a.zip'), 'archives'); assert.strictEqual(F.typeOf('noext'), 'other');
+assert.strictEqual(F.statusOf({ state: 'in_progress', paused: true }), 'paused');
+assert.strictEqual(F.statusOf({ state: 'interrupted', error: 'USER_CANCELED' }), 'canceled');
+assert.strictEqual(F.statusOf({ state: 'interrupted', error: 'NETWORK_FAILED' }), 'failed');
+const items = [{ id: 1, filename: '/x/a.png', state: 'complete', startTime: '2026-01-01' }, { id: 2, filename: '/x/b.zip', state: 'in_progress', startTime: '2025-01-01' }, { id: 3, filename: '/x/c.png', state: 'complete', startTime: '2026-02-01' }];
+assert.strictEqual(F.filterItems(items, 'images', '').length, 2); assert.strictEqual(F.filterItems(items, 'all', 'b.z').length, 1);
+assert.deepStrictEqual(F.sortItems(items).map(i => i.id), [2, 3, 1]);
+assert.strictEqual(F.progress({ totalBytes: 200, bytesReceived: 50 }), 0.25); assert.strictEqual(F.progress({ totalBytes: -1, bytesReceived: 5 }), -1);
+assert.strictEqual(F.speed({ bytes: 0, t: 0 }, { bytes: 1000, t: 1000 }), 1000); assert.strictEqual(F.speed(null, { bytes: 1, t: 1 }), 0);
+assert.strictEqual(F.eta({ totalBytes: 2000, bytesReceived: 1000 }, 100), 10); assert.strictEqual(F.eta({ totalBytes: -1, bytesReceived: 0 }, 100), -1);
+console.log('all tests passed');
